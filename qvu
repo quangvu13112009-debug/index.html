@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QVU PANEL</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#0f0f0f;
+    color:white;
+    text-align:center;
+}
+
+.header{
+    padding:25px;
+    background:#161616;
+    border-bottom:2px solid #ffd700;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+    color:#ffd700;
+}
+
+.subtitle{
+    opacity:.8;
+}
+
+.container{
+    padding:25px;
+}
+
+.card{
+    background:#1a1a1a;
+    border:1px solid #333;
+    border-radius:12px;
+    margin:15px auto;
+    max-width:320px;
+    padding:20px;
+}
+
+.status{
+    font-size:18px;
+    margin-bottom:15px;
+}
+
+button{
+    width:120px;
+    height:45px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.off{
+    background:#444;
+    color:white;
+}
+
+.on{
+    background:#00c853;
+    color:white;
+}
+
+.footer{
+    margin-top:30px;
+    opacity:.7;
+    font-size:14px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">🎮 QVU PANEL</div>
+    <div class="subtitle">AIM / DNS / HUD</div>
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <div class="status">
+            AIM:
+            <span id="aimText">OFF</span>
+        </div>
+        <button id="aimBtn" class="off"
+            onclick="toggle('aim')">
+            OFF
+        </button>
+    </div>
+
+    <div class="card">
+        <div class="status">
+            DNS:
+            <span id="dnsText">OFF</span>
+        </div>
+        <button id="dnsBtn" class="off"
+            onclick="toggle('dns')">
+            OFF
+        </button>
+    </div>
+
+    <div class="card">
+        <div class="status">
+            HUD:
+            <span id="hudText">OFF</span>
+        </div>
+        <button id="hudBtn" class="off"
+            onclick="toggle('hud')">
+            OFF
+        </button>
+    </div>
+
+</div>
+
+<div class="footer">
+    QVU PANEL v1.0
+</div>
+
+<script>
+function toggle(id){
+
+    const btn = document.getElementById(id + "Btn");
+    const txt = document.getElementById(id + "Text");
+
+    if(btn.classList.contains("off")){
+        btn.classList.remove("off");
+        btn.classList.add("on");
+        btn.innerHTML="ON";
+        txt.innerHTML="ON";
+    }else{
+        btn.classList.remove("on");
+        btn.classList.add("off");
+        btn.innerHTML="OFF";
+        txt.innerHTML="OFF";
+    }
+}
+</script>
+
+</body>
+</html>
